@@ -1,0 +1,70 @@
+FR / Français
+Durée estimée : 25 minutes
+Contexte : Première prise en main de Docker Desktop et des commandes de base.
+
+Consignes :
+1) Vérifiez que Docker Desktop est installé et démarré
+	 - Sur macOS , Commande:
+		 docker version
+	 - Résultat attendu : 
+        Client:
+            Version:          
+            API version:      
+            Go version:       
+            Git commit:       
+            Built:            
+            OS/Arch:          
+            Context:          
+
+2) Exécutez votre premier conteneur avec l'image hello-world
+	 - Commande :
+		 docker run hello-world
+	 - Résultat attendu : un message du conteneur hello-world confirmant que Docker fonctionne.
+
+3) Téléchargez l'image nginx:alpine sans la lancer
+	 - Commande :
+		 docker pull nginx:alpine
+
+4) Listez toutes les images présentes sur votre système
+	 - Commande :
+		 docker images 
+
+5) Lancez un conteneur nginx en arrière-plan sur le port 8080
+	 - Commande :
+		 docker run -d --name mon-nginx -p 8080:80 nginx:alpine
+	 - Remarques : -d lance en détaché (arrière-plan). --name donne un nom lisible. -p mappe le port 8080 de l'hôte vers le port 80 du conteneur.
+
+6) Vérifiez que le serveur web est accessible dans votre navigateur
+	 - Ouvrez http://localhost:8080
+	 - Vous devriez voir la page d'accueil par défaut d'nginx.
+
+7) Affichez les logs du conteneur nginx
+	 - Commande :
+		 docker logs mon-nginx
+	 - Pour suivre les logs en direct :
+		 docker logs -f mon-nginx
+
+8) Listez tous les conteneurs (en cours et arrêtés)
+	 - Commande :
+		 docker ps -a
+
+9) Arrêtez et supprimez le conteneur nginx
+	 - Commandes :
+		 docker stop mon-nginx
+		 docker rm mon-nginx
+
+10) Nettoyez les images inutilisées
+		- Pour supprimer les images « dangling » :
+			docker image prune
+		- Pour supprimer toutes les images inutilisées (attention) :
+			docker image prune -a
+
+Questions de réflexion (FR) :
+— Quelle est la différence entre une image et un conteneur ?
+	- Image : un modèle en lecture seule qui contient le système de fichiers et la configuration nécessaire pour exécuter une application.
+	- Conteneur : une instance (exécutée ou arrêtée) d'une image ; il ajoute une couche inscriptible et contient l'état d'exécution (processus, réseau, volumes).
+
+— Pourquoi utiliser l'option -d lors du lancement d'un conteneur ?
+	- L'option -d (détaché) exécute le conteneur en arrière-plan et rend la main au terminal. Utile lorsque vous voulez que le conteneur tourne sans bloquer votre session interactive.
+
+
